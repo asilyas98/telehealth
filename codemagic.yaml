@@ -12,8 +12,8 @@ workflows:
       vars:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
-        APP_STORE_APP_ID: 0000000000   # replace with the Apple ID from App Store Connect > App Information
-      node: 20
+        APP_STORE_APP_ID: 6842224216   # replace with the Apple ID from App Store Connect > App Information
+      node: 22
       xcode: latest
       cocoapods: default
     scripts:

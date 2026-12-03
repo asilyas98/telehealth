@@ -4,7 +4,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: Codemagic   # name of your App Store Connect API key in Codemagic > Team integrations
+      app_store_connect: Codemagic
     environment:
       ios_signing:
         distribution_type: app_store
@@ -12,7 +12,7 @@ workflows:
       vars:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
-        APP_STORE_APP_ID: 6842224216   # replace with the Apple ID from App Store Connect > App Information
+        APP_STORE_APP_ID: 6842224216
       node: 22
       xcode: latest
       cocoapods: default
@@ -22,6 +22,12 @@ workflows:
       - name: Add iOS platform
         script: |
           if [ ! -d "ios" ]; then npx cap add ios; fi
+      - name: Raise iOS minimum to 15.0 (required by Xcode 27)
+        script: |
+          cd ios/App
+          perl -pi -e "s/platform :ios, '14.0'/platform :ios, '15.0'/" Podfile
+          perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = 14.0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' App.xcodeproj/project.pbxproj
+          grep -q 'c.build_settings\["IPHONEOS_DEPLOYMENT_TARGET"\] = "15.0"' Podfile || perl -pi -e 's/^(\s*)assertDeploymentTarget\(installer\)/$1assertDeploymentTarget(installer)\n$1installer.pods_project.targets.each { |t| t.build_configurations.each { |c| c.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0" } }/' Podfile
       - name: Generate icons and splash
         script: npx capacitor-assets generate --ios
       - name: Sync web app into iOS

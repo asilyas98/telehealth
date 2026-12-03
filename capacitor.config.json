@@ -1,0 +1,14 @@
+{
+  "appId": "com.simpleai.nabdhealth",
+  "appName": "Nabd Health",
+  "webDir": "www",
+  "backgroundColor": "#17201d",
+  "ios": {
+    "contentInset": "never",
+    "scheme": "Nabd Health"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#17201d", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "overlaysWebView": true }
+  }
+}
